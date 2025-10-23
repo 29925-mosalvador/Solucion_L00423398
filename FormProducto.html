@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Producto</title>
+    <script type="text/javascript">
+      function validarFormulario(event){
+        event.preventDefault();
+
+        // Campos de Datos Básicos
+        const nombre = document.getElementById("Basico1").value.trim();
+        const descripcion = document.getElementById("Basico2").value.trim();
+        const foto = document.getElementById("Basico3").value.trim();
+        const checkLogistica = document.getElementById("Basico4").checked;
+
+        // Campos de Datos Económicos
+        const precio = document.getElementById("Económico1").value.trim();
+        const impuesto = document.getElementById("Económico2").value.trim();
+        const promocionSeleccionada = document.querySelector('input[name="rbPromocion"]:checked');
+
+        // Validación general
+        if(nombre === "" || descripcion === "" || foto === "" || precio === "" || impuesto === "" || !promocionSeleccionada){
+          alert("Por favor complete todos los campos antes de guardar los cambios.");
+          return;
+        }
+
+        // Validación de rango de precio (opcional pero se conserva la lógica min/max)
+        if(precio < 100 || precio > 200){
+          alert("El precio debe estar entre 100 y 200 dólares.");
+          return;
+        }
+
+        // Si se marca "Añadir información confidencial"
+        if(checkLogistica){
+          const confirmado = confirm("¿Desea añadir información confidencial relacionada con logística?");
+          if(!confirmado){
+            return;
+          }
+        }
+
+        // Si todo está correcto
+        alert("Los datos del producto se han guardado correctamente.");
+      }
+    </script>
+  </head>
+  
+  <body>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>  
+
+    <form name="FormProducto" onsubmit="validarFormulario(event)">
+      <fieldset id="Datos_Basicos">
+        <legend>Datos Básicos</legend>
+        Nombre del Producto<br>
+        <input id="Basico1" type="text" name="txtNombre" autofocus>
+        <br><br>
+        
+        Descripción<br>
+        <textarea id="Basico2" maxlength="50" name="txtaDescripcion"></textarea>
+        <br><br>
+        
+        Foto:<br>
+        <input id="Basico3" type="file" name="foto">
+        <br><br>
+
+        <input id="Basico4" type="checkbox" name="ckboxLogistica" value="Logistica"> Añadir información confidencial
+      </fieldset>
+      
+      <br>
+
+      <fieldset>
+        <legend>Datos Económicos</legend>
+        <table align="left" border="0">
+          <tr>
+            <td>Precio:</td>
+            <td><input id="Económico1" type="number" min="100" max="200"></td>
+            <td>$</td>
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+            <td>Impuestos:</td>
+            <td>
+              <select name="cmbImpuesto" id="Económico2">
+                <option value="">Seleccione</option>
+                <option value="4">4%</option>
+                <option value="7">7%</option>
+                <option value="16">16%</option>
+                <option value="25">25%</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+        <br><br><br>
+
+        <label>Promoción</label><br>
+        <input type="radio" name="rbPromocion" value="Ninguno" checked> Ninguno<br>
+        <input type="radio" name="rbPromocion" value="Gratuito"> Transporte Gratuito<br>
+        <input type="radio" name="rbPromocion" value="Descuento"> Descuento 5%<br>
+      </fieldset>
+      
+      <br>
+      <input type="submit" name="btnGuardar" value="Guardar Cambios">
+      <input type="reset" name="btnReset" value="Borrar los datos introducidos">
+      <br><br><br>
+      <a href="index.html">Regresar</a>
+    </form>
+  </body>
+</html>
